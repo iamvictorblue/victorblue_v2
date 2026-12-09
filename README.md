@@ -1,5 +1,48 @@
-Victor Blue Website v2
+# Victor Blue Website v3: "antes, ahora y nunca"
 
-- Made with CSS, JS, HTML.
-- Hosted through netlify on www.victorbluepr.com
-- Author: Victor J. Hernandez Davila
+Plain HTML, CSS and JS, no build step. Hosted on Netlify at www.victorbluepr.com.
+Author: Victor J. Hernandez Davila
+
+## The idea
+
+The site is the record. The first screen is the front cover. The words ANTES, / AHORA / Y / NUNCA / VICTOR / BLUE
+stay pinned to the corners of the screen, set the way they are on the cover, and work as the menu:
+
+| corner | goes to |
+| --- | --- |
+| ANTES, | past shows (the poster wall) |
+| AHORA | the album (back cover tracklist + credits) |
+| Y | videos + more releases |
+| NUNCA | mailing list + booking |
+| VICTOR | bio |
+| BLUE | merch |
+
+Scrolling off the cover flips the record over: the cover is pinned for one extra screen while the sleeve turns
+in 3D and the room darkens into the back cover (`.cover.can-flip`, `--p` set in `main.js`; off for reduced motion).
+The back of the sleeve is the real back cover (`images/aayn-back.jpg`).
+The player is a little sleeve at the bottom with a record that slides out and spins while Spotify is open.
+Section names (Y, BLUE) are set small like the cover's corner type, and the corner menu marks where you are with a glowing dot.
+
+## Files
+
+- `index.html`: all content
+- `styles.css`: design (colors at the top, in `:root`, sampled from the cover)
+- `main.js`: corner colors, mini player, draggable wall, videos, cursor
+- `images/`: compressed images; `images/live/`: the old live GIFs turned into small MP4 loops
+
+## Common updates
+
+**Announce a show:** edit the blue sticky note on the wall (`class="item note"`) in `index.html`.
+
+**Cover stamp (red circle):** `<a class="stamp">` in `index.html`. It removes itself once the date in
+`data-until` has passed. After a show, turn the note back into "¿?".
+
+**Add a poster to the wall:** copy a `<figure class="item poster">` block. `--x`/`--y` = position on the wall (%),
+`--w` = width (%), `--r` = tilt.
+
+**Turn a GIF into a loop:**
+`ffmpeg -i clip.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=640:-2,fps=12" -c:v libx264 -crf 27 -an clip.mp4`
+
+**Booking email:** search for `TODO` in `index.html`.
+
+The email sign-up uses Netlify Forms (Netlify → Forms → `fans`).

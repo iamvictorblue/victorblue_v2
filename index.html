@@ -1,264 +1,420 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Victor Blue Music</title>
+    <title>Victor Blue — antes, ahora y nunca</title>
+    <meta name="description" content="Victor Blue: artista independiente de Indie Pop/Rock entre San Juan y Mayagüez, Puerto Rico. Escucha el álbum «antes, ahora y nunca»." />
+    <meta name="theme-color" content="#409cc4" />
+    <link rel="canonical" href="https://www.victorbluepr.com/" />
+
+    <meta property="og:type" content="music.album" />
+    <meta property="og:site_name" content="Victor Blue" />
+    <meta property="og:title" content="Victor Blue — antes, ahora y nunca" />
+    <meta property="og:description" content="El nuevo álbum de Victor Blue. Ya disponible." />
+    <meta property="og:url" content="https://www.victorbluepr.com/" />
+    <meta property="og:image" content="https://www.victorbluepr.com/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:locale" content="es_PR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="images/aayn-front.jpg" />
     <link rel="stylesheet" href="styles.css" />
-    <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.14.0/css/all.css"
-      integrity="sha384-HzLeBuhoNPvSl5KYnjx0BT+WB0QEEqLprO+NBkkk5gbc67FTaL7XIGa2w1L0Xbgc"
-      crossorigin="anonymous"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <script>
-      window.addEventListener('scroll', function() {
-        var navbar = document.querySelector('.navbar');
-        if (window.innerWidth >= 480) {
-          navbar.classList.toggle('fixed', window.scrollY > 900);
-        } else {
-          navbar.classList.toggle('fixed', window.scrollY > 800);
-        }
-      });
-    </script>
-    <script>
-      window.addEventListener('scroll', function() {
-        var footer = document.querySelector('.footer__container');
-        if (window.innerWidth >= 480) {
-          if (window.scrollY > 800) {
-          footer.classList.add('fixed-footer');
-          } else {
-          footer.classList.remove('fixed-footer');
-          }       
-        }      
-        else {
-          if (window.scrollY > 800) {
-            footer.classList.add('fixed-footer');
-          } else {
-            footer.classList.remove('fixed-footer');
-          }
-        }
-      });
+    <script>document.documentElement.classList.add("js")</script>
+    <script src="main.js" defer></script>
 
-
-    </script>
-        <!-- Google tag (gtag.js) -->
+    <!-- Google tag (gtag.js): one loader, both properties -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KRLS85KYSN"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-KRLS85KYSN');
-    </script>
-        <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-417728558"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
       gtag('config', 'AW-417728558');
     </script>
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "Victor Blue",
+        "url": "https://www.victorbluepr.com/",
+        "image": "https://www.victorbluepr.com/images/og-image.jpg",
+        "genre": ["Indie Pop", "Indie Rock", "Alternativo"],
+        "foundingLocation": { "@type": "Place", "name": "San Juan, Puerto Rico" },
+        "sameAs": [
+          "https://open.spotify.com/artist/07zsoNKx5Sr725RpkPxuOn",
+          "https://www.instagram.com/victorbluepr/",
+          "https://www.youtube.com/@victorbluemusic",
+          "https://www.facebook.com/victorbluemusic",
+          "https://victorblue.bandcamp.com/"
+        ],
+        "album": {
+          "@type": "MusicAlbum",
+          "name": "antes, ahora y nunca",
+          "numTracks": 12,
+          "url": "https://open.spotify.com/album/2OKTEAeKD6VQK2gPjYBDTl"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicEvent",
+        "name": "Chuwi: Libertad, El Concierto (acto de apertura: Victor Blue)",
+        "startDate": "2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Anfiteatro Tito Puente",
+          "address": { "@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "PR", "addressCountry": "PR" }
+        },
+        "image": "https://www.victorbluepr.com/images/poster-chuwi-libertad.jpg",
+        "performer": [
+          { "@type": "MusicGroup", "name": "Chuwi" },
+          { "@type": "MusicGroup", "name": "Victor Blue", "url": "https://www.victorbluepr.com/" }
+        ],
+        "offers": { "@type": "Offer", "url": "https://chuwipr.com" }
+      }
+    </script>
   </head>
 
+  <body data-top="light" data-bot="light">
+    <a class="skip-link" href="#ahora">Saltar al contenido</a>
 
-  <body>
-    <div class="logo" id="home">
-      <div class="logo__container">
-        <!-- New Album: antes, ahora y nunca -->
-        <h1 class="album__title">antes, ahora y nunca OUT NOW!</h1>
-        <img src="images/aayn-front.jpg" alt="antes, ahora y nunca album cover" class="responsive3 box bounce-4">
-        <br>
-        <br>
-        <iframe style="border-radius:12px;width:100%;max-width:660px;" src="https://open.spotify.com/embed/album/2OKTEAeKD6VQK2gPjYBDTl?utm_source=generator&theme=0" height="500" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <br>
-        <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="500" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/antes-ahora-y-nunca/6817730078"></iframe>
-        <br>
-        <br>
-        <img src="images/aayn-back.jpg" alt="antes, ahora y nunca back cover and tracklist" class="responsive3 box bounce-4">
-        <br>
-        <br>
-        <!-- <img src="images/logo1.png" alt="logo1" class="responsive box bounce-2">         -->
-        <img src="images/dont-forget-to.png" alt="Victor Blue La Caverna poster" class="responsive3 box bounce-4">
-        <br>
-        <br>
-        <img src="images/funk.jpeg" alt="Las Abejas poster" class="responsive3 box bounce-4">
-        <br>
-        <br>
-        <img src="images/abejas.jpeg" alt="Las Abejas poster" class="responsive3 box bounce-4">
-        <br>
-        <br>
-        <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/mango-girl-single/1843233469"></iframe>
-        <br>
-        <br>
-        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/5Z0VJIgy0Uy6SCqluBZO16?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <br>
-        <br>
-        <iframe width="auto" height="200px" src="https://www.youtube.com/embed/Y-_0DeEsgDM" title="alaba el algoritmo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <br>
-        <br>
-        <iframe style="border-radius:40px" src="https://open.spotify.com/embed/album/0Xkh0t0Td7M97639zrR4CW?utm_source=generator&theme=0" width="300" height="372px" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <br>
-        <br>
-        <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="372" style="width:70%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/alaba-el-algoritmo-single/1753005559"></iframe>
-      </div>
-    </div>
-    <div class="topbar" id="topbar">
-      <img src="images/arrows.png" alt="logo2" class="responsive2 box bounce-3">  
-    </div>
-
-    <!-- Navbar Section -->
-    <nav class="navbar">
-      <div class="navbar__container">
-        <!-- <a href="#home" id="navbar__logo">Victor Blue</a> -->
-        <ul class="navbar__menu">
-          <li class="navbar__item">
-            <a href="#home" class="navbar__links" id="home-page">HOME</a>
-          </li>
-          <li class="navbar__item">
-            <a href="#about" class="navbar__links" id="about-page">BIO</a>
-          </li>
-          <li class="navbar__item">
-            <a href="#services" class="navbar__links" id="services-page">EVENTS</a>
-          </li>
-          <li class="navbar__item">
-            <a href="#merch" class="navbar__links" id="merch-page">MERCH</a>
-          </li>
-        </ul>
-        <div class="navbar__toggle" id="mobile-menu">
-          <span class="bar"></span> <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-      </div>
+    <!-- The cover's corner type, blown up to the whole screen. It IS the menu. -->
+    <nav class="corners" aria-label="Principal">
+      <a class="c c--tl" href="#antes"><span class="w">ANTES,</span><span class="s">shows</span></a>
+      <a class="c c--tr" href="#ahora"><span class="w">AHORA</span><span class="s">el álbum</span></a>
+      <a class="c c--ml" href="#y"><span class="w">Y</span><span class="s">videos</span></a>
+      <a class="c c--mr" href="#nunca"><span class="w">NUNCA</span><span class="s">contacto</span></a>
+      <a class="c c--bl c--blue" href="#victor"><span class="w">VICTOR</span><span class="s">bio</span></a>
+      <a class="c c--br c--blue" href="#blue"><span class="w">BLUE</span><span class="s">tienda</span></a>
     </nav>
 
-    <!-- Hero Section -->
-    <div class="hero" id="home">
-      <div class="hero__container">
-        <h1>Victor Blue @ La Respuesta - 9 de septiembre</h1>
-        <br>
-        <br>
-        <br>
-        <img src="images/VICTOR Y CHUWI.JPG" alt="cover" class="responsive3 box bounce-4 ">  
-        <h1>Opening for Chuwi!</h1>
-        <h1></h1>
-        <h1>New Single!</h1>
-        <iframe width="385" height="229" src="https://www.youtube.com/embed/KNlABeO4SR8" title="se fue con el viento (feat. Viviana)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        <br>
-        <br>
-        <br>
-        <img src="images/se fue con el viento final.jpg" alt="cover" class="responsive3 box bounce-4 ">  
-        <h1>se fue con el viento OUT NOW!</h1>
-        <h1></h1>
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CqvhenZsp-N/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" 
-        style=" background:rgb(0, 0, 0); border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0, 0, 0, 0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; 
-        width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/CqvhenZsp-N/?utm_source=ig_embed&amp;utm_campaign=loading" 
-        style=" background:#000000; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> 
-        <div style="background-color: #000000; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #000000; 
-        border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #000000; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> 
-        <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> 
-        <div style=" color:#000000; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #000000; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #040404; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #000000; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #000000; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #000000; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #000000; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #000000; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #000000; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #000000; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #000000; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#000000; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/CqvhenZsp-N/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#000000; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by ሀጎርፕዐዪ ጌረሁቿ (@victorbluepr)</a></p></div></blockquote> <script async src="//www.instagram.com/embed.js"></script>
-        <h1></h1>
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CqqZdxFLgng/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/CqqZdxFLgng/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/CqqZdxFLgng/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by ሀጎርፕዐዪ ጌረሁቿ (@victorbluepr)</a></p></div></blockquote> <script async src="//www.instagram.com/embed.js"></script>
-        <h1></h1>
-        <!-- <img src="images/sifvictorblue.gif" alt="chapel" class="responsive3">  
-        <h1>Spring Indie Fest 2022</h1> -->
-      </div>
+    <!-- Mini player: loads Spotify only when opened -->
+    <div class="dock" id="dock">
+      <button class="dock__btn" id="dock-btn" aria-expanded="false" aria-controls="dock-player" aria-label="Escuchar antes, ahora y nunca">
+        <span class="rec" aria-hidden="true"><span class="rec__label"></span></span>
+        <img class="dock__sleeve" src="images/aayn-front-800.jpg" alt="" width="800" height="800" />
+        <span class="dock__tag" aria-hidden="true"><span class="dock__on">escuchar ▶</span><span class="dock__off">cerrar ×</span></span>
+      </button>
+      <div class="dock__player" id="dock-player" hidden></div>
     </div>
 
-    <!-- Bio Section -->
-    <div class="main" id="about">
-      <div class="main__container">
-        <div class="main__content">
-          <h1>¿Quien es Victor Blue?</h1>
-          <p>Víctor Blue es un artista independiente basado en San Juan y Mayagüez que busca romper 
-            barreras con su sonido experimental. Su música cae en el género alternativo y se clasifica como Indie Pop/Rock. </p>
+    <div class="cursor" aria-hidden="true"></div>
+
+    <main>
+      <!-- ============ COVER ============ -->
+      <section class="cover" data-tone="light" id="top">
+        <div class="cover__stage">
+        <div class="cover__shade" aria-hidden="true"></div>
+        <div class="cover__field" aria-hidden="true">
+          <span class="dot" style="--x:6%;--y:14%"></span>
+          <span class="dot" style="--x:6%;--y:32%"></span>
+          <span class="dot" style="--x:6%;--y:52%"></span>
+          <span class="dot" style="--x:7%;--y:70%"></span>
+          <span class="dot" style="--x:94%;--y:12%"></span>
+          <span class="dot" style="--x:94%;--y:30%"></span>
+          <span class="dot" style="--x:93%;--y:50%"></span>
+          <span class="dot" style="--x:94%;--y:68%"></span>
         </div>
-        <div class="main__img--container">
-          <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/07zsoNKx5Sr725RpkPxuOn?utm_source=generator&theme=0" 
-          width="100%" height="700" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; 
-          encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <div class="cover__art">
+          <div class="sleeve">
+            <img class="sleeve__front" src="images/aayn-front.jpg" alt="Portada del álbum antes, ahora y nunca de Victor Blue" width="1400" height="1400" fetchpriority="high" />
+            <img class="sleeve__back" src="images/aayn-back.jpg" alt="Contraportada del álbum: la lista de canciones sobre una foto de Victor Blue" width="1400" height="1400" decoding="async" />
+          </div>
         </div>
-      </div>
-      
-    </div>
-
-    <!--Events Section -->
-    <div class="events" id="services">
-      <h1>PAST EVENTS</h1>
-      <h3><time datetime="2026-10-24">24 de octubre de 2026</time> — antes, ahora y nunca LIVE @ La Caverna, San Juan</h3>
-      <img src="images/aayn-live-poster.jpg" alt="Past concert poster: Victor Blue &amp; Friends — antes, ahora y nunca live at La Caverna, October 24, 2026, 8PM" class="responsive3 box bounce-4">
-    </div>
-
-     <!-- Merch Section -->
-     <div class="services" id="merch">
-      <h1>MERCH</h1>
-      <div class="services__wrapper">
-
-        <a href="https://victorblue.bandcamp.com/album/antes-ahora-y-nunca-2">
-          <div class="services__card">
-            <img src="images/aayn-front.jpg" alt="antes, ahora y nunca album cover" class="responsive4">
-            <br>
-            <h3>antes, ahora y nunca Digital Album $10</h3>
-          </div>
+        <a class="stamp" href="#antes" data-until="2026-12-13T06:00:00-04:00" aria-label="Este sábado 12 de diciembre: Victor Blue abre para Chuwi en el Anfiteatro Tito Puente">
+          <span class="stamp__top">este sábado</span>
+          <span class="stamp__big">12·12</span>
+          <span class="stamp__bot">abriendo pa' chuwi<br />anfiteatro<br />tito puente</span>
         </a>
-
-        <a href="https://victorblue.bandcamp.com/merch/todo-va-a-estar-bien-shirt">
-          <div class="services__card">
-            <img src="images/shirt1.png" alt="chapel" class="responsive4"> 
-            <img src="images/shirt2.png" alt="chapel" class="responsive4">
-            <br>
-            <h3>Todo Va a Estar Bien Shirt $20</h3>
-          </div>
-        </a>
-    
-        <a href="https://victorblue.bandcamp.com/album/todo-va-a-estar-bien">
-          <div class="services__card">
-            <img src="images/TVAEB COVER copy.jpg" alt="tvaeb" class="responsive4"> 
-            <br>
-            <h3>Todo Va a Estar Bien Shirt Digital Album w/ Sticker $8.50</h3>
-          </div>
-        </a>
-    
-      </div>
-    </div>
-    
-
-
-    <!-- Features Section -->
-
-
-    <!-- Footer Section -->
-    <div class="footer__container">
-      <div class="footer__links">
-        <div class="footer__link--wrapper">
-      </div>
-      <section class="social__media">
-        <div class="social__media--wrap">
-          <div class="footer__logo">
-            <img src="images/logo2.png" alt="logo1" class="responsive"> 
-          </div>
-          <div class="social__icons">
-            <a href="https://open.spotify.com/artist/07zsoNKx5Sr725RpkPxuOn" class="social__icon--link"
-              ><i class="fab fa-spotify"></i
-            ></a>
-            <a href="https://www.instagram.com/victorbluepr/" class="social__icon--link"
-              ><i class="fab fa-instagram"></i
-            ></a>
-            <a href="https://www.youtube.com/@victorbluemusic/featured" class="social__icon--link"
-              ><i class="fab fa-youtube"></i
-            ></a>
-            <a href="https://www.facebook.com/victorbluemusic" class="social__icon--link" target="_blank"
-              ><i class="fab fa-facebook"></i
-            ></a>
-          </div>
+        <p class="cover__links">
+          <span>nuevo álbum — ya disponible en</span>
+          <a href="https://open.spotify.com/album/2OKTEAeKD6VQK2gPjYBDTl" target="_blank" rel="noopener">spotify</a> /
+          <a href="https://music.apple.com/us/album/antes-ahora-y-nunca/6817730078" target="_blank" rel="noopener">apple music</a> /
+          <a href="https://victorblue.bandcamp.com/album/antes-ahora-y-nunca-2" target="_blank" rel="noopener">bandcamp</a> /
+          <a href="https://www.youtube.com/@victorbluemusic" target="_blank" rel="noopener">youtube</a>
+        </p>
         </div>
       </section>
-    </div>
 
+      <!-- ============ AHORA: the back cover ============ -->
+      <section class="back" data-tone="dark" id="ahora">
+        <h2 class="sr-only">antes, ahora y nunca: lista de canciones</h2>
+        <ol class="scatter" aria-label="Canciones. Toca una para escuchar.">
+          <li style="--x:4%;--y:10%;--r:-21deg"><button data-play>1. antes, ahora y nunca</button></li>
+          <li style="--x:48%;--y:8%;--r:11deg"><button data-play>2. filtro</button></li>
+          <li style="--x:16%;--y:27%;--r:-22deg"><button data-play>3. pesadilla</button></li>
+          <li style="--x:34%;--y:21%;--r:-14deg"><button data-play>4. delfines</button></li>
+          <li style="--x:18%;--y:45%;--r:-14deg"><button data-play>5. ya estoy aquí</button></li>
+          <li style="--x:44%;--y:31%;--r:9deg"><button data-play>6. solo un feeling</button></li>
+          <li style="--x:38%;--y:67%;--r:4deg"><button data-play>7. leif erikson</button></li>
+          <li style="--x:61%;--y:58%;--r:-58deg"><button data-play>8. no me sueltes</button></li>
+          <li style="--x:14%;--y:76%;--r:-34deg"><button data-play>9. como si el mundo fuera a acabar</button></li>
+          <li style="--x:73%;--y:12%;--r:-19deg"><button data-play>10. peces se escapan</button></li>
+          <li style="--x:64%;--y:80%;--r:-30deg"><button data-play>11. mango girl</button></li>
+          <li style="--x:76%;--y:58%;--r:-14deg"><button data-play>12. cambio del tiempo</button></li>
+        </ol>
+        <p class="back__hint">toca una canción ↗</p>
+
+        <div class="credits">
+          <dl>
+            <dt>Featured artists</dt>
+            <dd>Track 1: Del2mil, Laperrera, Aurelio Adasme</dd>
+            <dd>Track 2: Feria</dd>
+            <dd>Track 3: Deadperrx</dd>
+            <dd>Track 4: Julio del Hoyo, Aurelio Adasme</dd>
+            <dd>Track 6: Jimena Lola, Dio Lucero</dd>
+            <dd>Track 7: Roma, Cvmbio, Laperrera, Feria</dd>
+            <dd>Track 8: Water</dd>
+          </dl>
+          <dl>
+            <dt>Escuchar en</dt>
+            <dd><a href="https://open.spotify.com/album/2OKTEAeKD6VQK2gPjYBDTl" target="_blank" rel="noopener">Spotify ↗</a></dd>
+            <dd><a href="https://music.apple.com/us/album/antes-ahora-y-nunca/6817730078" target="_blank" rel="noopener">Apple Music ↗</a></dd>
+            <dd><a href="https://victorblue.bandcamp.com/album/antes-ahora-y-nunca-2" target="_blank" rel="noopener">Bandcamp ↗</a></dd>
+            <dd><a href="https://www.youtube.com/@victorbluemusic" target="_blank" rel="noopener">YouTube ↗</a></dd>
+          </dl>
+          <dl>
+            <dt>Production</dt>
+            <dd>Tracks 1–7, 9: produced by Victor Blue</dd>
+            <dd>Track 8: produced by Water</dd>
+            <dd>Track 10: produced by Sizzle</dd>
+            <dd>Tracks 11–12: produced by Casa Fantasmes</dd>
+            <dd class="gap">Written, arranged by Victor Blue</dd>
+            <dd>Photography &amp; design by Daniel Delgado</dd>
+          </dl>
+          <p class="credits__title">ANTES, AHORA Y NUNCA</p>
+        </div>
+      </section>
+
+
+      <!-- ============ Y: videos + other releases ============ -->
+      <section class="y" data-tone="dark" id="y">
+        <h2 class="mark"><span class="mark__w">Y</span><span class="mark__s">videos · más música</span></h2>
+
+        <div class="screens">
+          <figure class="screen" style="--r:-1.6deg">
+            <button class="yt" data-id="Y-_0DeEsgDM" data-title="alaba el algoritmo" aria-label="Reproducir el video alaba el algoritmo">
+              <img src="https://i.ytimg.com/vi/Y-_0DeEsgDM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+              <span class="yt__play">▶</span>
+            </button>
+            <figcaption>▶ alaba el algoritmo</figcaption>
+          </figure>
+          <figure class="screen" style="--r:1.8deg">
+            <button class="yt" data-id="KNlABeO4SR8" data-title="se fue con el viento (feat. Viviana)" aria-label="Reproducir el video se fue con el viento">
+              <img src="https://i.ytimg.com/vi/KNlABeO4SR8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+              <span class="yt__play">▶</span>
+            </button>
+            <figcaption>▶ se fue con el viento (feat. viviana)</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="label">más música</h3>
+        <ul class="stickers">
+          <li style="--r:-4deg">
+            <a class="sticker sticker--tape" href="https://music.apple.com/us/album/mango-girl-single/1843233469" target="_blank" rel="noopener">mango girl <small>sencillo ↗</small></a>
+          </li>
+          <li style="--r:3deg">
+            <a class="sticker sticker--print" href="https://www.youtube.com/watch?v=KNlABeO4SR8" target="_blank" rel="noopener">
+              <img src="images/cover-se-fue.jpg" alt="Portada de se fue con el viento" width="800" height="800" loading="lazy" />
+              <span>se fue con el viento <small>feat. viviana ↗</small></span>
+            </a>
+          </li>
+          <li style="--r:-2deg">
+            <a class="sticker sticker--tape sticker--blue" href="https://music.apple.com/us/album/alaba-el-algoritmo-single/1753005559" target="_blank" rel="noopener">alaba el algoritmo <small>sencillo ↗</small></a>
+          </li>
+          <li style="--r:5deg">
+            <a class="sticker sticker--print" href="https://victorblue.bandcamp.com/album/todo-va-a-estar-bien" target="_blank" rel="noopener">
+              <img src="images/cover-tvaeb.jpg" alt="Portada de Todo Va a Estar Bien" width="448" height="464" loading="lazy" />
+              <span>todo va a estar bien <small>álbum ↗</small></span>
+            </a>
+          </li>
+          <li style="--r:-3deg">
+            <a class="sticker sticker--print" href="https://victorblue.bandcamp.com/" target="_blank" rel="noopener">
+              <img src="images/tvaeb-live.jpg" alt="Ilustración: Todo Va a Estar Bien, Live @ San Juan Sound" width="900" height="900" loading="lazy" />
+              <span>todo va a estar bien <small>live @ san juan sound ↗</small></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ ANTES: the wall ============ -->
+      <section class="antes" data-tone="dark" id="antes">
+        <h2 class="wall-title"><span>shows anteriores</span></h2>
+        <p class="wall-hint">arrastra las cosas ✋ · toca un afiche para verlo grande</p>
+
+        <div class="wall" id="wall">
+          <div class="item note" style="--x:56%;--y:34.5%;--w:20%;--r:-4deg">
+            <p><b>próximo show:</b> sábado</p>
+            <p class="note__big">12·12</p>
+            <p>abriendo pa' chuwi otra vez. <i>libertad, el concierto</i> — anfiteatro tito puente, san juan.</p>
+            <p><a href="https://chuwipr.com" target="_blank" rel="noopener">boletos: chuwipr.com ↗</a></p>
+          </div>
+
+          <figure class="item poster poster--next" data-full="images/poster-chuwi-libertad.jpg" style="--x:70%;--y:0%;--w:27%;--r:3deg">
+            <img src="images/poster-chuwi-libertad.jpg" alt="Afiche: Chuwi, Libertad: El Concierto. Acto de apertura: Victor Blue. 12 de diciembre de 2026, Anfiteatro Tito Puente, Puerto Rico. Boletos en chuwipr.com" width="880" height="1100" loading="lazy" draggable="false" />
+            <figcaption>12·12·26 — chuwi, otra vez</figcaption>
+          </figure>
+
+          <figure class="item poster" data-full="images/poster-aayn-live.jpg" style="--x:2%;--y:2.2%;--w:25%;--r:-4deg">
+            <img src="images/poster-aayn-live.jpg" alt="Afiche: Victor Blue &amp; Friends, antes, ahora y nunca en vivo en La Caverna, 24 de octubre de 2026" width="720" height="900" loading="lazy" draggable="false" />
+            <figcaption>24·10·26 — la caverna</figcaption>
+          </figure>
+
+          <figure class="item poster" data-full="images/poster-funkyberry.jpg" style="--x:30%;--y:6.7%;--w:20%;--r:3deg">
+            <img src="images/poster-funkyberry.jpg" alt="Afiche: Victor Blue en La Heladería Funkyberry, 21 de febrero de 2026" width="640" height="800" loading="lazy" draggable="false" />
+            <figcaption>21·02·26 — funkyberry</figcaption>
+          </figure>
+
+          <figure class="item polaroid" style="--x:51%;--y:3.3%;--w:15%;--r:-3deg">
+            <video muted loop playsinline preload="none" poster="images/live/portones.jpg" aria-label="Fotos en vivo de Victor Blue en Portones"><source src="images/live/portones.mp4" type="video/mp4" /></video>
+            <figcaption>portones</figcaption>
+          </figure>
+
+          <figure class="item poster" data-full="images/poster-caverna-abril.jpg" style="--x:78%;--y:39%;--w:19%;--r:6deg">
+            <img src="images/poster-caverna-abril.jpg" alt="Afiche: Victor Blue en La Caverna, 23 de abril, 9 PM, $5" width="720" height="900" loading="lazy" draggable="false" />
+            <figcaption>23·04 — la caverna</figcaption>
+          </figure>
+
+          <figure class="item polaroid" style="--x:6%;--y:33.4%;--w:23%;--r:2deg">
+            <video muted loop playsinline preload="none" poster="images/live/sjs.jpg" aria-label="Fotos en vivo de Victor Blue"><source src="images/live/sjs.mp4" type="video/mp4" /></video>
+            <figcaption>san juan</figcaption>
+          </figure>
+
+          <figure class="item poster" data-full="images/poster-abejas.jpg" style="--x:33%;--y:35.7%;--w:22%;--r:-2deg">
+            <img src="images/poster-abejas.jpg" alt="Afiche: Las Abejas y Victor Blue en La Caverna, Santurce, 20 de diciembre" width="720" height="900" loading="lazy" draggable="false" />
+            <figcaption>20·12 — con las abejas</figcaption>
+          </figure>
+
+          <figure class="item polaroid" style="--x:57%;--y:50.1%;--w:19%;--r:4deg">
+            <video muted loop playsinline preload="none" poster="images/live/sif.jpg" aria-label="Fotos en vivo de Victor Blue en Spring Indie Fest 2022"><source src="images/live/sif.mp4" type="video/mp4" /></video>
+            <figcaption>spring indie fest 2022</figcaption>
+          </figure>
+
+          <figure class="item poster" data-full="images/poster-chuwi.jpg" style="--x:3%;--y:66.9%;--w:21%;--r:-5deg">
+            <img src="images/poster-chuwi.jpg" alt="Afiche: Victor Blue abriendo para Chuwi en La Respuesta, 9 de septiembre de 2023" width="720" height="900" loading="lazy" draggable="false" />
+            <figcaption>09·09·23 — abriendo pa' chuwi</figcaption>
+          </figure>
+
+          <figure class="item polaroid" style="--x:27%;--y:71.3%;--w:22%;--r:-2deg">
+            <video muted loop playsinline preload="none" poster="images/live/rincon.jpg" aria-label="Fotos en vivo de Victor Blue en Rincón"><source src="images/live/rincon.mp4" type="video/mp4" /></video>
+            <figcaption>rincón</figcaption>
+          </figure>
+
+          <figure class="item photo" style="--x:52%;--y:75.8%;--w:26%;--r:3deg">
+            <img src="images/live/chapel.jpg" alt="Victor Blue y su banda en tarima" width="900" height="720" loading="lazy" draggable="false" />
+            <figcaption>en vivo</figcaption>
+          </figure>
+
+          <img class="item blob" src="images/logo-blob.png" alt="" style="--x:80%;--y:69.1%;--w:17%;--r:-8deg" width="600" height="513" loading="lazy" draggable="false" />
+        </div>
+      </section>
+
+      <!-- ============ VICTOR: bio ============ -->
+      <section class="victor" data-tone="light" id="victor">
+        <img class="victor__blob" src="images/logo-blob-dark.png" alt="" width="640" height="585" loading="lazy" />
+        <p class="victor__text">
+          Víctor Blue
+          <span class="chip chip--round"><img src="images/aayn-front-800.jpg" alt="" loading="lazy" /></span>
+          es un artista independiente entre San Juan y Mayagüez
+          <span class="chip"><video muted loop playsinline preload="none" poster="images/live/sif.jpg"><source src="images/live/sif.mp4" type="video/mp4" /></video></span>
+          que busca romper barreras con su sonido <i>experimental</i>. Su música cae en el género alternativo:
+          <i>indie pop / rock</i>
+          <span class="chip chip--wide"><video muted loop playsinline preload="none" poster="images/live/portones.jpg"><source src="images/live/portones.mp4" type="video/mp4" /></video></span>
+        </p>
+        <div class="victor__foot">
+          <p>Su álbum más reciente, <i>antes, ahora y nunca</i>, son doce canciones con Del2mil, Laperrera, Aurelio Adasme, Feria, Deadperrx, Julio del Hoyo, Jimena Lola, Dio Lucero, Roma, Cvmbio y Water. Lo presentó en vivo en La Caverna el 24 de octubre de 2026.</p>
+          <a href="https://open.spotify.com/artist/07zsoNKx5Sr725RpkPxuOn" target="_blank" rel="noopener">seguir en spotify ↗</a>
+        </div>
+      </section>
+
+      <!-- ============ BLUE: merch ============ -->
+      <section class="blue" data-tone="dark" id="blue">
+        <h2 class="mark mark--r"><span class="mark__w">BLUE</span><span class="mark__s">tienda · todo se compra en <a href="https://victorblue.bandcamp.com/" target="_blank" rel="noopener">bandcamp ↗</a></span></h2>
+
+        <div class="tags">
+          <a class="tag" href="https://victorblue.bandcamp.com/album/antes-ahora-y-nunca-2" target="_blank" rel="noopener" style="--len:70px;--d:0s">
+            <span class="tag__card">
+              <img src="images/aayn-front-800.jpg" alt="Portada de antes, ahora y nunca" width="800" height="800" loading="lazy" />
+              <span class="tag__name">antes, ahora y nunca<br /><small>álbum digital</small></span>
+              <span class="tag__price">$10</span>
+            </span>
+          </a>
+          <a class="tag" href="https://victorblue.bandcamp.com/merch/todo-va-a-estar-bien-shirt" target="_blank" rel="noopener" style="--len:150px;--d:-1.3s">
+            <span class="tag__card">
+              <span class="tag__flip">
+                <img src="images/shirt-front.png" alt="Camiseta negra Todo Va a Estar Bien, frente" width="458" height="520" loading="lazy" />
+                <img src="images/shirt-back.png" alt="Camiseta negra Todo Va a Estar Bien, espalda" width="506" height="520" loading="lazy" />
+              </span>
+              <span class="tag__name">todo va a estar bien<br /><small>camiseta · pasa por encima pa' ver la espalda</small></span>
+              <span class="tag__price">$20</span>
+            </span>
+          </a>
+          <a class="tag" href="https://victorblue.bandcamp.com/album/todo-va-a-estar-bien" target="_blank" rel="noopener" style="--len:100px;--d:-2.1s">
+            <span class="tag__card">
+              <img src="images/cover-tvaeb.jpg" alt="Portada de Todo Va a Estar Bien" width="448" height="464" loading="lazy" />
+              <span class="tag__name">todo va a estar bien<br /><small>álbum digital + sticker</small></span>
+              <span class="tag__price">$8.50</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+
+      <!-- ============ NUNCA: contact + list ============ -->
+      <section class="nunca" data-tone="light" id="nunca">
+        <div class="cover__field" aria-hidden="true">
+          <span class="dot" style="--x:8%;--y:20%"></span>
+          <span class="dot" style="--x:92%;--y:35%"></span>
+          <span class="dot" style="--x:12%;--y:78%"></span>
+          <span class="dot" style="--x:88%;--y:82%"></span>
+        </div>
+        <h2 class="nunca__title"><i>nunca</i> te pierdas<br />un show.</h2>
+
+        <!-- Netlify Forms collects these automatically: Netlify → Forms → "fans" -->
+        <form class="signup" name="fans" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="fans" />
+          <p class="sr-only"><label>No llenes esto: <input name="bot-field" tabindex="-1" /></label></p>
+          <label class="sr-only" for="email">Tu email</label>
+          <input id="email" type="email" name="email" placeholder="tu@email.com" autocomplete="email" required />
+          <button type="submit">apúntate →</button>
+        </form>
+
+        <div class="nunca__booking">
+          <p>booking &amp; prensa</p>
+          <!-- TODO: add a booking email, e.g. <a href="mailto:...">email ↗</a> -->
+          <a href="https://ig.me/m/victorbluepr" target="_blank" rel="noopener">mensaje por instagram ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" data-tone="dark">
+      <video class="footer__spin" autoplay muted loop playsinline preload="none" aria-label="Logo de Victor Blue girando"><source src="images/logo-spin.mp4" type="video/mp4" /></video>
+      <ul class="footer__links">
+        <li><a href="https://open.spotify.com/artist/07zsoNKx5Sr725RpkPxuOn" target="_blank" rel="noopener">spotify</a></li>
+        <li><a href="https://music.apple.com/us/album/antes-ahora-y-nunca/6817730078" target="_blank" rel="noopener">apple music</a></li>
+        <li><a href="https://victorblue.bandcamp.com/" target="_blank" rel="noopener">bandcamp</a></li>
+        <li><a href="https://www.instagram.com/victorbluepr/" target="_blank" rel="noopener">instagram</a></li>
+        <li><a href="https://www.youtube.com/@victorbluemusic" target="_blank" rel="noopener">youtube</a></li>
+        <li><a href="https://www.facebook.com/victorbluemusic" target="_blank" rel="noopener">facebook</a></li>
+      </ul>
+      <p class="footer__copy">© <span id="year">2026</span> victor blue — san juan / mayagüez, puerto rico</p>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Afiche ampliado">
+      <button class="lightbox__close" aria-label="Cerrar">cerrar ×</button>
+      <img src="" alt="" />
+    </dialog>
   </body>
 </html>

@@ -48,6 +48,7 @@
     requestAnimationFrame(function () {
       var h = window.innerHeight;
       if (canFlip) flip();
+      if (cover) body.classList.toggle("past-cover", cover.getBoundingClientRect().bottom < h * 0.6);
       body.dataset.top = toneAt(40);
       body.dataset.bot = toneAt(h * 0.74);
       corners.forEach(function (c, i) {

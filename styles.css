@@ -282,8 +282,8 @@ body[data-bot="dark"] .c--br { color: var(--sky-1); }
   opacity: var(--p, 0);
 }
 .cover__field { position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: calc(1 - var(--p, 0)); }
-.can-flip .cover__links, .can-flip .stamp { opacity: calc(1 - var(--p, 0) * 3); }
-.cover.is-turned .cover__links, .cover.is-turned .stamp { pointer-events: none; visibility: hidden; }
+.can-flip .cover__links, .can-flip .gig { opacity: calc(1 - var(--p, 0) * 3); }
+.cover.is-turned .cover__links, .cover.is-turned .gig { pointer-events: none; visibility: hidden; }
 .dot {
   position: absolute;
   left: var(--x); top: var(--y);
@@ -337,30 +337,53 @@ body[data-bot="dark"] .c--br { color: var(--sky-1); }
 .cover__links span { display: block; font-family: var(--mono); font-style: normal; font-size: 0.7rem; opacity: 0.7; margin-bottom: 0.3rem; }
 .cover__links a { text-decoration: none; border-bottom: 1px solid rgba(11, 27, 43, 0.35); transition: border-color 0.2s, color 0.2s; }
 .cover__links a:hover { color: #fff; border-color: #fff; }
-/* show stamp: the red from the Chuwi poster, slapped on the cover */
-.stamp {
-  position: absolute;
-  z-index: 3;
-  top: 50%; right: calc(50% - min(34vh, 39vw, 320px) - clamp(40px, 6vw, 96px));
-  display: grid; place-items: center; align-content: center;
-  width: clamp(118px, 13vw, 168px); aspect-ratio: 1;
-  padding: 1rem;
-  border-radius: 50%;
-  background: #d8141a;
-  color: #f1ead9;
-  text-align: center; text-decoration: none;
-  font-family: var(--mono); font-size: clamp(0.5rem, 0.7vw, 0.64rem); line-height: 1.25;
-  text-transform: uppercase; letter-spacing: 0.06em;
-  box-shadow: 0 0 0 3px #d8141a, 0 0 0 5px #f1ead9, 0 18px 30px -10px rgba(6, 30, 50, 0.6);
-  rotate: 12deg;
-  animation: thump 2.4s ease infinite;
-  transition: scale 0.25s var(--ease);
+/* the show poster, taped onto the sleeve like a flyer someone handed you */
+.cover__art { position: relative; }
+.gig {
+  position: absolute; z-index: 2;
+  right: -24%; bottom: 9%;
+  width: 40%;
+  rotate: 6deg;
+  translate: calc(var(--p, 0) * 70%) 0;
+  animation: slap 0.7s var(--ease) 0.5s backwards;
 }
-.stamp:hover { scale: 1.08; }
-.stamp__big { font-family: var(--wide); font-weight: 900; font-stretch: 75%; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1; letter-spacing: 0; margin: 0.15rem 0; }
-@keyframes thump { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.gig::before { /* masking tape, same as the wall */
+  content: "";
+  position: absolute; z-index: 2;
+  top: -11px; left: 50%;
+  width: 42%; height: 22px;
+  translate: -50% 0; rotate: -4deg;
+  background: rgba(236, 230, 214, 0.78);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+}
+.gig__poster {
+  display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in;
+  box-shadow: 0 26px 44px -16px rgba(6, 20, 34, 0.8), 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: rotate 0.3s var(--ease), scale 0.3s var(--ease);
+}
+.gig__poster img { display: block; width: 100%; height: auto; }
+.gig__poster:hover { rotate: -2deg; scale: 1.03; }
+.gig figcaption {
+  position: absolute; left: -12px; top: calc(100% - 6px);
+  rotate: -3deg;
+  font-family: var(--mono); font-size: clamp(0.62rem, 0.85vw, 0.76rem);
+  white-space: nowrap;
+}
+.gig figcaption a {
+  display: block; padding: 0.3rem 0.6rem;
+  background: #d8141a; color: #f1ead9; text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.gig figcaption a:hover { background: #f1ead9; color: #d8141a; }
+@keyframes slap {
+  from { opacity: 0; scale: 1.25; rotate: 16deg; }
+}
 @media (max-width: 760px) {
-  .stamp { top: 4.6rem; right: 1rem; }
+  /* phones: the poster hangs off the sleeve's lower corner, big enough to read */
+  .cover__art { --aw: min(72vw, 46svh); width: var(--aw); translate: -5vw 0; margin-bottom: calc(var(--aw) * 0.42); }
+  .gig { right: -12%; bottom: auto; top: 50%; width: 58%; }
+  .gig figcaption { font-size: 0.62rem; }
 }
 
 

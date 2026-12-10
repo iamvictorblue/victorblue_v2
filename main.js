@@ -189,6 +189,8 @@
     item.addEventListener("pointercancel", end);
     item.addEventListener("click", function () { if (!moved) enlarge(item); });
   });
+  var gig = document.querySelector(".gig__poster");
+  if (gig) gig.addEventListener("click", function () { enlarge(gig); });
   if (lightbox) {
     lightbox.addEventListener("click", function (e) {
       if (e.target === lightbox || e.target.closest(".lightbox__close")) lightbox.close();

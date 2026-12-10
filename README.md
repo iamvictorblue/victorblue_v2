@@ -34,8 +34,8 @@ Section names (Y, BLUE) are set small like the cover's corner type, and the corn
 
 **Announce a show:** edit the blue sticky note on the wall (`class="item note"`) in `index.html`.
 
-**Cover stamp (red circle):** `<a class="stamp">` in `index.html`. It removes itself once the date in
-`data-until` has passed. After a show, turn the note back into "¿?".
+**Show poster on the cover:** `<figure class="gig">` in `index.html`, taped to the album sleeve. It removes
+itself once the date in `data-until` has passed. For the next show, swap the image, alt text, link and date. After a show, turn the note back into "¿?".
 
 **Add a poster to the wall:** copy a `<figure class="item poster">` block. `--x`/`--y` = position on the wall (%),
 `--w` = width (%), `--r` = tilt.

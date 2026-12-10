@@ -127,7 +127,7 @@
         if (en.isIntersecting) { en.target.classList.add("is-in"); lio.unobserve(en.target); }
       });
     }, { rootMargin: "0px 0px -6% 0px" });
-    $$(".screen, .stickers li, .wall-title, .tag, .victor__text, .nunca__title, .credits dl, .mark").forEach(function (el, i) {
+    $$(".screen, .stickers li, .wall-title, .tag, .victor__text, .nunca__title, .credits dl, .mark, .victor__mark").forEach(function (el, i) {
       el.classList.add("land");
       el.style.setProperty("--delay", ((i % 4) * 0.07) + "s");
       lio.observe(el);

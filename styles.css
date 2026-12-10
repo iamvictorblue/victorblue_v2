@@ -704,14 +704,13 @@ body[data-bot="dark"] .c--br { color: var(--sky-1); }
   color: var(--navy);
   overflow: hidden;
 }
-.victor__blob {
-  position: absolute;
-  right: clamp(-40px, -2vw, 0px); top: 2.5rem;
-  width: clamp(150px, 24vw, 340px);
-  rotate: 8deg;
-  mix-blend-mode: multiply;
-  animation: wobble 4s ease infinite;
+.victor__mark { /* the wordmark, set like the name on an album insert */
+  display: block;
+  margin: 0 0 clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--navy);
+  line-height: 0;
 }
+.victor__mark svg { display: block; width: 100%; height: auto; overflow: visible; }
 .victor__text {
   position: relative;
   max-width: min(1250px, 76vw);
@@ -816,7 +815,6 @@ body[data-bot="dark"] .c--br { color: var(--sky-1); }
 }
 @media (max-width: 700px) {
   .victor__text { max-width: none; }
-  .victor__blob { position: relative; right: auto; top: auto; margin: -3rem 0 1.5rem auto; width: 44vw; }
 }
 @media (max-width: 860px) {
   .tags { grid-template-columns: 1fr; max-width: 290px; }

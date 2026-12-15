@@ -34,8 +34,13 @@ Section names (Y, BLUE) are set small like the cover's corner type, and the corn
 
 **Announce a show:** edit the blue sticky note on the wall (`class="item note"`) in `index.html`.
 
-**Show poster on the cover:** `<figure class="gig">` in `index.html`, taped to the album sleeve. It removes
-itself once the date in `data-until` has passed. For the next show, swap the image, alt text, link and date. After a show, turn the note back into "¿?".
+**Show poster on the cover:** `<figure class="gig">` in `index.html` (commented out between shows), taped to
+the album sleeve. Uncomment it for the next show and swap the image, alt text, link and `data-until` date; it
+removes itself once that date has passed. After a show, turn the note back into "¿?".
+
+**Show recap video:** `<figure class="recap">` at the top of the shows section. Encode new recaps for the web
+(H.264 MP4, not the phone's HEVC .mov), e.g.
+`ffmpeg -i RECAP.mov -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k images/live/recap-NAME.mp4`.
 
 **Add a poster to the wall:** copy a `<figure class="item poster">` block. `--x`/`--y` = position on the wall (%),
 `--w` = width (%), `--r` = tilt.

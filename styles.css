@@ -595,6 +595,50 @@ body[data-bot="dark"] .c--br { color: var(--sky-1); }
     linear-gradient(180deg, #121a22, #0d141b);
   overflow: hidden;
 }
+/* the last show's recap, on a wide version of the Y section's TVs */
+.recap { max-width: 1100px; margin: 0 auto clamp(5rem, 9vw, 8rem); rotate: -0.8deg; }
+.recap__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 14px solid #16181b;
+  border-radius: 22px / 26px;
+  box-shadow: inset 0 0 0 2px #2a2d31, 0 30px 60px -20px rgba(0, 0, 0, 0.9), 0 0 80px -10px rgba(64, 156, 196, 0.3);
+  overflow: hidden;
+  cursor: pointer;
+}
+.recap__screen::after { /* scanlines, lighter than the music videos so the footage reads */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.6);
+}
+.recap__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.recap__sound {
+  position: absolute; z-index: 2; right: 1rem; bottom: 1rem;
+  padding: 0.35rem 0.7rem;
+  background: #f4f1ea; color: var(--ink);
+  font-family: var(--mono); font-size: 0.75rem;
+  rotate: 2deg;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: scale 0.2s var(--ease);
+}
+.recap__sound:hover { scale: 1.06; }
+.recap__off, .recap.is-loud .recap__on { display: none; }
+.recap.is-loud .recap__off { display: inline; }
+.recap figcaption {
+  margin-top: 1.1rem;
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline;
+  font-family: var(--mono); font-size: 0.8rem; color: var(--mute-l);
+}
+.recap figcaption b { font-family: var(--wide); font-style: italic; font-weight: 400; font-size: 1.1rem; color: #f4f1ea; }
+.recap figcaption a { margin-left: auto; color: inherit; }
+.recap figcaption a:hover { color: #fff; }
+@media (max-width: 760px) {
+  .recap { rotate: 0deg; margin-inline: -0.25rem; }
+  .recap__screen { border-width: 8px; border-radius: 14px / 16px; }
+  .recap__sound { right: 0.6rem; bottom: 0.6rem; font-size: 0.68rem; }
+  .recap figcaption a { margin-left: 0; }
+}
 .wall-title { text-align: center; margin-bottom: 0.8rem; }
 .wall-title span {
   display: inline-block;

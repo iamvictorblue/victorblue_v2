@@ -64,27 +64,6 @@
         }
       }
     </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "MusicEvent",
-        "name": "Chuwi: Libertad, El Concierto (acto de apertura: Victor Blue)",
-        "startDate": "2026-12-12",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Anfiteatro Tito Puente",
-          "address": { "@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "PR", "addressCountry": "PR" }
-        },
-        "image": "https://www.victorbluepr.com/images/poster-chuwi-libertad.jpg",
-        "performer": [
-          { "@type": "MusicGroup", "name": "Chuwi" },
-          { "@type": "MusicGroup", "name": "Victor Blue", "url": "https://www.victorbluepr.com/" }
-        ],
-        "offers": { "@type": "Offer", "url": "https://chuwipr.com" }
-      }
-    </script>
   </head>
 
   <body data-top="light" data-bot="light">
@@ -132,12 +111,14 @@
             <img class="sleeve__front" src="images/aayn-front.jpg" alt="Portada del álbum antes, ahora y nunca de Victor Blue" width="1400" height="1400" fetchpriority="high" />
             <img class="sleeve__back" src="images/aayn-back.jpg" alt="Contraportada del álbum: la lista de canciones sobre una foto de Victor Blue" width="1400" height="1400" decoding="async" />
           </div>
+          <!-- next show: put the poster back on the sleeve (see README)
           <figure class="gig" data-until="2026-12-13T06:00:00-04:00">
             <button class="gig__poster" type="button" data-full="images/poster-chuwi-libertad.jpg" aria-label="Ver el póster completo">
               <img src="images/poster-chuwi-libertad.jpg" alt="Póster: Chuwi, Libertad – El Concierto. Acto de apertura: Victor Blue. 12 de diciembre de 2026, Anfiteatro Tito Puente, Puerto Rico. Boletos solo en chuwipr.com" width="880" height="1100" fetchpriority="high" />
             </button>
             <figcaption><a href="https://chuwipr.com" target="_blank" rel="noopener">este sábado · boletos ↗</a></figcaption>
           </figure>
+          -->
         </div>
         <p class="cover__links">
           <span>nuevo álbum — ya disponible en</span>
@@ -252,20 +233,27 @@
 
       <!-- ============ ANTES: the wall ============ -->
       <section class="antes" data-tone="dark" id="antes">
+        <figure class="recap">
+          <div class="recap__screen">
+            <video class="recap__video" muted loop playsinline preload="none" poster="images/live/recap-chuwi-libertad.jpg" aria-label="Recap: Victor Blue abriendo para Chuwi en el Anfiteatro Tito Puente, 12 de diciembre de 2026"><source src="images/live/recap-chuwi-libertad.mp4" type="video/mp4" /></video>
+            <button class="recap__sound" type="button" aria-pressed="false"><span class="recap__on">♪ con sonido</span><span class="recap__off">silenciar</span></button>
+          </div>
+          <figcaption><b>12·12·26</b> abriendo pa' chuwi — anfiteatro tito puente <a href="https://www.instagram.com/victorbluepr/" target="_blank" rel="noopener">más en instagram ↗</a></figcaption>
+        </figure>
+
         <h2 class="wall-title"><span>shows anteriores</span></h2>
         <p class="wall-hint">arrastra las cosas ✋ · toca un afiche para verlo grande</p>
 
         <div class="wall" id="wall">
           <div class="item note" style="--x:56%;--y:34.5%;--w:20%;--r:-4deg">
-            <p><b>próximo show:</b> sábado</p>
-            <p class="note__big">12·12</p>
-            <p>abriendo pa' chuwi otra vez. <i>libertad, el concierto</i> — anfiteatro tito puente, san juan.</p>
-            <p><a href="https://chuwipr.com" target="_blank" rel="noopener">boletos: chuwipr.com ↗</a></p>
+            <p><b>próximo show:</b></p>
+            <p class="note__big">¿?</p>
+            <p>todavía no hay fechas. <a href="#nunca">apúntate abajo</a> y te avisamos.</p>
           </div>
 
-          <figure class="item poster poster--next" data-full="images/poster-chuwi-libertad.jpg" style="--x:70%;--y:0%;--w:27%;--r:3deg">
+          <figure class="item poster" data-full="images/poster-chuwi-libertad.jpg" style="--x:70%;--y:0%;--w:27%;--r:3deg">
             <img src="images/poster-chuwi-libertad.jpg" alt="Afiche: Chuwi, Libertad: El Concierto. Acto de apertura: Victor Blue. 12 de diciembre de 2026, Anfiteatro Tito Puente, Puerto Rico. Boletos en chuwipr.com" width="880" height="1100" loading="lazy" draggable="false" />
-            <figcaption>12·12·26 — chuwi, otra vez</figcaption>
+            <figcaption>12·12·26 — anfiteatro tito puente</figcaption>
           </figure>
 
           <figure class="item poster" data-full="images/poster-aayn-live.jpg" style="--x:2%;--y:2.2%;--w:25%;--r:-4deg">

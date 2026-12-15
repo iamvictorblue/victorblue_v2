@@ -127,7 +127,7 @@
         if (en.isIntersecting) { en.target.classList.add("is-in"); lio.unobserve(en.target); }
       });
     }, { rootMargin: "0px 0px -6% 0px" });
-    $$(".screen, .stickers li, .wall-title, .tag, .victor__text, .nunca__title, .credits dl, .mark, .victor__mark").forEach(function (el, i) {
+    $$(".screen, .stickers li, .wall-title, .tag, .victor__text, .nunca__title, .credits dl, .mark, .victor__mark, .recap").forEach(function (el, i) {
       el.classList.add("land");
       el.style.setProperty("--delay", ((i % 4) * 0.07) + "s");
       lio.observe(el);
@@ -189,6 +189,17 @@
     item.addEventListener("pointercancel", end);
     item.addEventListener("click", function () { if (!moved) enlarge(item); });
   });
+  /* the recap plays muted on its own; tap for sound */
+  var recap = document.querySelector(".recap");
+  if (recap) {
+    var rv = recap.querySelector("video"), rb = recap.querySelector(".recap__sound");
+    recap.querySelector(".recap__screen").addEventListener("click", function () {
+      rv.muted = !rv.muted;
+      if (!rv.muted) { var pp = rv.play(); if (pp && pp.catch) pp.catch(function () {}); }
+      recap.classList.toggle("is-loud", !rv.muted);
+      rb.setAttribute("aria-pressed", String(!rv.muted));
+    });
+  }
   var gig = document.querySelector(".gig__poster");
   if (gig) gig.addEventListener("click", function () { enlarge(gig); });
   if (lightbox) {

@@ -736,6 +736,8 @@ body[data-bot="dark"] .c--br { color: var(--sky-1); }
   .note { grid-column: 1 / -1; order: -1; width: 80%; justify-self: center; }
   .poster:first-of-type { grid-column: 1 / -1; width: 78%; justify-self: center; }
   .blob { display: none; }
+  /* note + first poster span both columns, so an odd last child sits alone: center it */
+  .wall > .item:last-child:nth-child(odd) { grid-column: 1 / -1; width: 70%; justify-self: center; }
 }
 
 /* ---------------------------------------------------------

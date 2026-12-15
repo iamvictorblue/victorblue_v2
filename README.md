@@ -51,3 +51,15 @@ removes itself once that date has passed. After a show, turn the note back into 
 **Booking email:** search for `TODO` in `index.html`.
 
 The email sign-up uses Netlify Forms (Netlify → Forms → `fans`).
+
+**Photo roll:** `<div class="rollo">` under the recap. Each frame is `images/live/tito/NN.jpg` (560px tall
+thumbnail) plus `NN-full.jpg` (1800px, opens on tap). Make them with
+`sips -s format jpeg -s formatOptions 72 --resampleHeight 560 IN.jpg --out NN.jpg` and
+`sips -s format jpeg -s formatOptions 74 -Z 1800 IN.jpg --out NN-full.jpg`. `is-pick` circles a frame in grease pencil.
+
+**Songs on the back cover:** each title's `data-play` is its Spotify track URI; the player loads that song
+through Spotify's iFrame API (falls back to a plain embed). The paper note under it is `.scatter__note`.
+
+**Fan notes:** fans write on the blank note at the bottom of the wall (Netlify → Forms → `notas`). To pin one
+up, add it to the wall:
+`<div class="item note--fan" style="--x:..%;--y:..%;--w:18%;--r:-2deg"><p>the note</p><p class="note__from">— name</p></div>`.

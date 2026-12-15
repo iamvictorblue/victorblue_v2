@@ -62,31 +62,112 @@
   window.addEventListener("resize", onScroll);
   onScroll();
 
-  /* ---- mini player ---- */
+  /* ---- mini player: Spotify's embed, driven by its iFrame API so a song title plays that song ---- */
   var dock = document.getElementById("dock");
   var dockBtn = document.getElementById("dock-btn");
   var dockPlayer = document.getElementById("dock-player");
+  var ALBUM = "spotify:album:2OKTEAeKD6VQK2gPjYBDTl";
+  var spotify = null, want = null, apiAsked = false;
+  function embedUrl(uri) {
+    var parts = uri.split(":");   // spotify:track:ID -> /embed/track/ID
+    return "https://open.spotify.com/embed/" + parts[1] + "/" + parts[2] + "?utm_source=generator&theme=0";
+  }
+  function plainFrame(uri) {   // no API? a regular embed still works, you just press play yourself
+    dockPlayer.innerHTML = "";
+    var f = document.createElement("iframe");
+    f.src = embedUrl(uri);
+    f.title = "Victor Blue en Spotify";
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    dockPlayer.appendChild(f);
+  }
+  function load(uri, play) {
+    if (spotify) { spotify.loadUri(uri); if (play) spotify.play(); return; }
+    want = { uri: uri, play: play };
+    if (apiAsked) return;
+    apiAsked = true;
+    var fallback = setTimeout(function () { if (!spotify) plainFrame(want.uri); }, 6000);
+    window.onSpotifyIframeApiReady = function (api) {
+      var host = document.createElement("div");
+      dockPlayer.innerHTML = "";
+      dockPlayer.appendChild(host);
+      api.createController(host, { uri: want.uri, width: "100%", height: 152 }, function (c) {
+        clearTimeout(fallback);
+        spotify = c;
+        c.addListener("ready", function () { if (want && want.play) c.play(); want = null; });
+      });
+    };
+    var sc = document.createElement("script");
+    sc.src = "https://open.spotify.com/embed/iframe-api/v1";
+    sc.async = true;
+    sc.onerror = function () { clearTimeout(fallback); plainFrame(want.uri); };
+    document.head.appendChild(sc);
+  }
   function openDock(open) {
-    if (open && !dockPlayer.firstChild) {
-      var f = document.createElement("iframe");
-      f.src = "https://open.spotify.com/embed/album/2OKTEAeKD6VQK2gPjYBDTl?utm_source=generator&theme=0";
-      f.title = "antes, ahora y nunca en Spotify";
-      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-      f.loading = "lazy";
-      dockPlayer.appendChild(f);
-    }
+    if (open && !apiAsked) load(ALBUM, false);
     dockPlayer.hidden = !open;
     dock.classList.toggle("is-open", open);
     dockBtn.setAttribute("aria-expanded", String(open));
   }
-  dockBtn.addEventListener("click", function () { openDock(dockPlayer.hidden); });
+  var spun = false;   // a spin of the record isn't a click
+  dockBtn.addEventListener("click", function () {
+    if (spun) { spun = false; return; }
+    openDock(dockPlayer.hidden);
+  });
   $$("[data-play]").forEach(function (b) {
     b.addEventListener("click", function () {
-      $$("[data-play].is-playing").forEach(function (x) { x.classList.remove("is-playing"); });
+      $$("[data-play].is-playing").forEach(function (x) { x.classList.remove("is-playing"); x.parentNode.classList.remove("is-on"); });
       b.classList.add("is-playing");
+      b.parentNode.classList.add("is-on");
+      if (b.dataset.play) load(b.dataset.play, true);
       openDock(true);
     });
   });
+
+  /* ---- grab the record and spin it ---- */
+  var rec = dock.querySelector(".rec");
+  if (rec) {
+    var angle = 0, vel = 0, held = false, last = 0, lastT = 0, travel = 0, coast = 0;
+    var angleAt = function (e) {
+      var r = rec.getBoundingClientRect();
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+    };
+    var paint = function () { rec.style.setProperty("--spin", angle.toFixed(1) + "deg"); };
+    rec.addEventListener("pointerdown", function (e) {
+      if (!dock.classList.contains("is-open")) return;
+      held = true; travel = 0; vel = 0;
+      last = angleAt(e); lastT = e.timeStamp;
+      cancelAnimationFrame(coast);
+      rec.classList.add("is-held"); rec.classList.remove("is-coasting");
+      rec.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    rec.addEventListener("pointermove", function (e) {
+      if (!held) return;
+      var a = angleAt(e), d = a - last;
+      if (d > 180) d -= 360; else if (d < -180) d += 360;
+      angle += d; travel += Math.abs(d);
+      var dt = Math.max(e.timeStamp - lastT, 1);
+      vel = vel * 0.6 + (d / dt * 16) * 0.4;   // degrees per frame
+      last = a; lastT = e.timeStamp;
+      paint();
+    });
+    var letGo = function () {
+      if (!held) return;
+      held = false;
+      rec.classList.remove("is-held");
+      if (travel > 6) spun = true;   // swallow the click that follows
+      setTimeout(function () { spun = false; }, 400);
+      if (reduce || Math.abs(vel) < 0.5) return;
+      rec.classList.add("is-coasting");
+      (function glide() {
+        vel *= 0.965; angle += vel; paint();
+        if (Math.abs(vel) > 0.3) coast = requestAnimationFrame(glide);
+        else rec.classList.remove("is-coasting");
+      })();
+    };
+    rec.addEventListener("pointerup", letGo);
+    rec.addEventListener("pointercancel", letGo);
+  }
 
   /* ---- cursor: a glowing dot from the cover ---- */
   var cursor = document.querySelector(".cursor");
@@ -127,7 +208,7 @@
         if (en.isIntersecting) { en.target.classList.add("is-in"); lio.unobserve(en.target); }
       });
     }, { rootMargin: "0px 0px -6% 0px" });
-    $$(".screen, .stickers li, .wall-title, .tag, .victor__text, .nunca__title, .credits dl, .mark, .victor__mark, .recap").forEach(function (el, i) {
+    $$(".screen, .stickers li, .wall-title, .tag, .victor__text, .nunca__title, .credits dl, .mark, .victor__mark, .recap, .rollo").forEach(function (el, i) {
       el.classList.add("land");
       el.style.setProperty("--delay", ((i % 4) * 0.07) + "s");
       lio.observe(el);
@@ -162,7 +243,7 @@
   $$(".wall .item").forEach(function (item) {
     var startX, startY, baseX, baseY, moved, dragging = false;
     item.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("a")) return;
+      if (e.target.closest("a, input, textarea, button, label")) return;
       startX = e.clientX; startY = e.clientY; moved = false;
       baseX = parseFloat(item.style.getPropertyValue("--dx")) || 0;
       baseY = parseFloat(item.style.getPropertyValue("--dy")) || 0;
@@ -189,6 +270,55 @@
     item.addEventListener("pointercancel", end);
     item.addEventListener("click", function () { if (!moved) enlarge(item); });
   });
+  /* ---- the roll of film: slide it (drag with a mouse), tap a frame to see it big ---- */
+  var strip = document.querySelector(".rollo__strip");
+  if (strip) {
+    var sx = 0, sl = 0, pulled = false, grabbing = false;
+    strip.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      grabbing = true; pulled = false; sx = e.clientX; sl = strip.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!grabbing) return;
+      var dx = e.clientX - sx;
+      if (!pulled && Math.abs(dx) > 5) { pulled = true; strip.classList.add("is-grabbing"); }
+      if (pulled) strip.scrollLeft = sl - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!grabbing) return;
+      grabbing = false;
+      strip.classList.remove("is-grabbing");
+      setTimeout(function () { pulled = false; }, 0);
+    });
+    $$(".rollo__frame").forEach(function (f) {
+      f.addEventListener("click", function () { if (!pulled) enlarge(f); });
+    });
+  }
+
+  /* ---- fans write on the blank note; Netlify Forms keeps them ---- */
+  var fan = document.querySelector(".fannote");
+  if (fan) {
+    var said = fan.querySelector(".fannote__done");
+    fan.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = fan.querySelector("button");
+      btn.disabled = true;
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(fan)).toString()
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        fan.classList.add("is-sent");
+        said.textContent = "¡pegada! si victor la escoge, aparece aquí en la pared.";
+        if (window.gtag) gtag("event", "fan_note");
+      }).catch(function () {
+        said.textContent = "no se pudo pegar. intenta otra vez.";
+        btn.disabled = false;
+      });
+    });
+  }
+
   /* the recap plays muted on its own; tap for sound */
   var recap = document.querySelector(".recap");
   if (recap) {
